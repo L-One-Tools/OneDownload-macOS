@@ -1,0 +1,14 @@
+# Bundled in bridge/bin/python/lib/python3.12/site-packages.
+# Python 3.12.14 is included under bridge/bin/python (PSF License).
+# yt-dlp 2026.12.12 is the separate bridge/bin/yt-dlp.pyz zipapp.
+requests==2.34.2
+urllib3==2.8.1
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+brotli==1.2.1
+curl_cffi==0.17.1
+cffi==2.1.1
+pycparser==3.12
+websockets==17.4
+pycryptodomex==3.24.2
