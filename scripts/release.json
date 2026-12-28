@@ -1,0 +1,50 @@
+{
+  "bridge/bridge.js": {
+    "before": "48807bcee641824eae4a24736cd81f840abb2850188e732abdd6e3e196db7040",
+    "after": "8186fa066261489eb64cf22731ec13ebc3b524108ead7cc58108dd728a8a2b1e"
+  },
+  "ui/mini.js": {
+    "before": "dd23517e69e4c7102c5e904936f5567527decb54d37621da2e23d3eb16d3a436",
+    "after": "2894a303b71776152414caef81f809ddb90880e69ce7834733a312adbb3b0a43"
+  },
+  "ui/app.js": {
+    "before": "59d2faf1771d4831898a99861dcb9b4c1f67185dec0d043f4841830af2711b35",
+    "after": "ea8f5527da0b6685f0e3e3c0647d19952a3f63a28ed54a9e49f6ddb1fb6d59bd"
+  },
+  "ui/mini.html": {
+    "before": "296232479a5e1c3f3a9be51ae1599482c54bcf45f318017dc057030031dbf1fb",
+    "after": "30b5432fe0a8bb8ab4488ff983d8348c3e35778e220b1750a8c15416196d5223"
+  },
+  "ui/index.html": {
+    "before": "028d36c26f5a4d55dbc94f5a4b7f5fe3530394ff731d2574ac65f986090c83a8",
+    "after": "b74786295fbe79f6ab35414167b2802f360db0ddbf024bd06662855e654e69a4"
+  },
+  "extension/manifest.json": {
+    "before": "825a8ea1f156625b1477866d5f6890ba704566561345088f55db81d9fd6c77f5",
+    "after": "ed3697717cf99012ad0c374fad0fe7935c7a52aa9f759aff91229c544b35f4cc"
+  },
+  "extension/content.js": {
+    "before": "b11fa44222f67ecd7e1e8c1ffc0f38e1f5dacde7d5440006b5dfa09be7a30db5",
+    "after": "66f1e4d5ebbf56213a58e2ce34137632d6a3c08fbc88e0f05073914df9cba04a"
+  },
+  "extension/background.js": {
+    "before": "f60fe741affe20a7c4bcbb3130c9cb6a6630f0261367b832667e472f95edfb2b",
+    "after": "af56fb93dc13a08dd3efe3f111b4fb2a224cefd483c23983b0fa6174bd350691"
+  },
+  "bridge/media.js": {
+    "before": null,
+    "after": "0f11b706c7da9b9ae76064a6046f6019fa77b7a7899909a486a1d66311dfe19b"
+  },
+  "bridge/platforms.js": {
+    "before": null,
+    "after": "6d8b63b49ddc810020ad7b08d2bc039f8297a669bd78fb1eb47a7498ddf8a346"
+  },
+  "bridge/xpc.py": {
+    "before": null,
+    "after": "dc827e2327e36a77896ca1b340ed1430c419139814cd558e6d34fa0e2f09a9c2"
+  },
+  "bridge/podcast.py": {
+    "before": null,
+    "after": "6e64f65f8a5305f754986c24ddabcbc1fc7dc14e8128c55744630c52829de5ae"
+  }
+}
