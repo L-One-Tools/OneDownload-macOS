@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OneDownload for Mac 未连接</title>
+    <style>
+      :root { color-scheme: light; }
+      body { margin: 0; background: #f6f1e8; color: #26211b; font: 15px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }
+      main { max-width: 620px; margin: 60px auto; padding: 32px; background: #fffdf8; border: 1px solid #eadfce; border-radius: 18px; box-shadow: 0 18px 45px rgba(92, 66, 35, .10); }
+      .mark { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: #ff6a2b; color: white; font-size: 26px; font-weight: 800; }
+      h1 { margin: 18px 0 8px; font-size: 25px; }
+      p { margin: 8px 0; color: #5f5548; }
+      code, a { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      code { background: #f3eadc; padding: 3px 7px; border-radius: 6px; color: #9a4517; word-break: break-all; }
+      ol { padding-left: 22px; }
+      a { color: #a83e0c; }
+      .note { margin-top: 22px; padding-top: 16px; border-top: 1px solid #eee3d3; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark" aria-hidden="true">↓</div>
+      <h1>本地 OneDownload 桥还没有启动</h1>
+      <p>请先运行 OneDownload for Mac 的安装脚本或启动脚本，然后再点击这个扩展图标。</p>
+      <ol>
+        <li>在解压后的安装包里运行 <code>install.command</code>（只需一次），或运行 <code>start-bridge.command</code>。</li>
+        <li>等到浏览器可以打开 <code>http://127.0.0.1:17890/</code>。</li>
+        <li>回到这个标签，再次点击工具栏里的 OneDownload 图标。</li>
+      </ol>
+      <p>也可以在成功启动后直接打开 <a href="http://127.0.0.1:17890/">http://127.0.0.1:17890/</a>。</p>
+      <p class="note">扩展只连接本机回环地址，不会把页面交给远程服务器。下载由本机的 yt-dlp / FFmpeg 完成。</p>
+    </main>
+  </body>
+</html>

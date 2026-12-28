@@ -1,0 +1,250 @@
+#od-bridge-button {
+  position: fixed;
+  right: 22px;
+  bottom: 96px;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: #d9481f;
+  color: #fff;
+  font-size: 20px;
+  line-height: 44px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 2147483000;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+  user-select: none;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+#od-bridge-button:hover { background: #b93d19; }
+
+#od-bridge-panel {
+  position: fixed;
+  right: 22px;
+  bottom: 150px;
+  width: 340px;
+  max-height: 66vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #2b1a14;
+  color: #f7ede4;
+  border: 1px solid #7a4a33;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  z-index: 2147483000;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+}
+#od-bridge-panel .od-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  font-weight: 600;
+  background: #d9481f;
+  border-radius: 9px 9px 0 0;
+}
+#od-bridge-panel .od-x { cursor: pointer; padding: 0 4px; }
+
+#od-bridge-panel .od-meta {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #4a2f24;
+}
+#od-bridge-panel .od-thumb {
+  width: 84px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #1c110d;
+  flex: 0 0 auto;
+}
+#od-bridge-panel .od-nothumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a6a58;
+  font-size: 18px;
+}
+#od-bridge-panel .od-tinfo { min-width: 0; }
+#od-bridge-panel .od-t {
+  font-size: 12.5px;
+  line-height: 1.35;
+  max-height: 2.7em;
+  overflow: hidden;
+  font-weight: 600;
+}
+#od-bridge-panel .od-c { font-size: 11px; color: #b99b88; margin-top: 3px; }
+
+#od-bridge-panel .od-body { padding: 6px 8px; }
+#od-bridge-panel .od-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  align-items: center;
+}
+#od-bridge-panel .od-row:hover { background: #3d261d; }
+#od-bridge-panel .od-row.od-busy { opacity: .75; cursor: progress; }
+#od-bridge-panel .od-l { min-width: 0; }
+#od-bridge-panel .od-label { font-size: 12.5px; }
+#od-bridge-panel .od-detail {
+  font-size: 10.5px;
+  color: #a8897a;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+#od-bridge-panel .od-size { color: #b99b88; font-size: 12px; white-space: nowrap; }
+
+#od-bridge-panel .od-foot {
+  padding: 9px 12px 11px;
+  font-size: 11px;
+  color: #b99b88;
+  border-top: 1px solid #4a2f24;
+  word-break: break-all;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#od-bridge-panel .od-open {
+  align-self: flex-start;
+  color: #fff;
+  background: #d9481f;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11.5px;
+}
+#od-bridge-panel .od-open:hover { background: #b93d19; }
+#od-bridge-panel .od-err { color: #ff9d7a; padding: 6px 4px; }
+
+#od-bridge-button { position: fixed; }
+#od-bridge-button.od-loading { opacity: .65; }
+#od-bridge-button.od-ready::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: #39c46a;
+  border: 2px solid #d9481f;
+}
+#od-bridge-panel .od-meta.od-nothumb .od-thumb { display: none; }
+
+#od-bridge-panel .od-ops { display: flex; align-items: center; gap: 8px; }
+#od-bridge-panel .od-dirbtn { cursor: pointer; font-size: 14px; opacity: .9; }
+#od-bridge-panel .od-dirbtn:hover { opacity: 1; }
+
+#od-bridge-panel .od-progwrap { display: none; padding: 8px 12px 4px; }
+#od-bridge-panel .od-progbar { height: 5px; border-radius: 3px; background: #4a2f24; overflow: hidden; }
+#od-bridge-panel .od-progfill { height: 100%; width: 0; background: #ff8a4c; transition: width .3s ease; }
+#od-bridge-panel .od-pmsg { font-size: 11px; color: #d9c3b4; margin-top: 5px; }
+
+#od-bridge-panel .od-retry {
+  align-self: flex-start;
+  color: #fff;
+  background: #d9481f;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11.5px;
+}
+#od-bridge-panel .od-retry:hover { background: #b93d19; }
+#od-bridge-panel .od-statusline { padding: 4px 2px; }
+
+#od-bridge-panel .od-refresh { cursor: pointer; font-size: 15px; opacity: .9; }
+#od-bridge-panel .od-refresh:hover { opacity: 1; }
+#od-bridge-panel .od-refresh.od-spin { animation: odspin 1s linear infinite; }
+@keyframes odspin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* 顶部栏、预览、进度、底部提示固定；只有格式列表滚动 */
+#od-bridge-panel .od-head,
+#od-bridge-panel .od-meta,
+#od-bridge-panel .od-progwrap,
+#od-bridge-panel .od-foot { flex: 0 0 auto; }
+#od-bridge-panel .od-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+/* 任务记忆区 */
+#od-bridge-panel .od-tasks {
+  flex: 0 0 auto;
+  max-height: 30vh;
+  overflow-y: auto;
+  border-bottom: 1px solid #4a2f24;
+  padding: 6px 8px 8px;
+}
+#od-bridge-panel .od-tasks-head {
+  font-size: 11px;
+  color: #b99b88;
+  padding: 2px 4px 6px;
+}
+#od-bridge-panel .od-task {
+  background: #241611;
+  border: 1px solid #4a2f24;
+  border-radius: 6px;
+  padding: 7px 9px;
+  margin-bottom: 6px;
+}
+#od-bridge-panel .od-task-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+#od-bridge-panel .od-task-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+#od-bridge-panel .od-task-state { color: #ffb289; white-space: nowrap; font-size: 11.5px; }
+#od-bridge-panel .od-task-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #4a2f24;
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+#od-bridge-panel .od-task-fill {
+  height: 100%;
+  width: 0;
+  background: #ff8a4c;
+  transition: width .3s ease;
+}
+#od-bridge-panel .od-task-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #a8897a;
+}
+#od-bridge-panel .od-task-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 230px;
+}
+#od-bridge-panel .od-open.od-mini {
+  padding: 2px 8px;
+  font-size: 10.5px;
+  border-radius: 4px;
+}
+#od-bridge-panel .od-task-other {
+  font-size: 10.5px;
+  color: #8a6a58;
+  padding: 2px 4px 4px;
+}

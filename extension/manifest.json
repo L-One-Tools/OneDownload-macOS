@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "OneDownload for Mac",
+  "version": "0.11.0",
+  "description": "把当前页面交给本机 OneDownload for Mac 解析并下载视频/音频。",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:17890/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "打开 OneDownload for Mac",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.douyin.com/*",
+        "*://*.xiaohongshu.com/*",
+        "*://*.youtube.com/*",
+        "https://*.instagram.com/*",
+        "https://*.xinpianchang.com/a*",
+        "https://*.xiaoyuzhoufm.com/episode/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "panel.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
