@@ -8,7 +8,7 @@
 适用于 **Apple 芯片 Mac（arm64）**。当前安装包为 v0.3.0，含菜单栏应用、下载服务和可选的 Chrome 扩展。应用使用本地签名，未经 Apple 公证，macOS 可能会阻止首次启动。
 
 1. 在 [Releases](https://github.com/L-One-Tools/OneDownload-macOS/releases/latest) 下载文件名以 `-arm64.zip` 结尾的安装包。GitHub 自动生成的 Source code 压缩包缺少运行时。
-2. 解压到可写目录，双击 `install.command`。默认使用本机 Homebrew 目录下的 FFmpeg 和 FFprobe。若未找到，输入 `y` 可从 [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static/releases/tag/b6.1.1) 下载约 91 MB 的组件，校验通过后继续安装。也可以先自行安装这两个工具。
+2. 解压到可写目录，双击 `install.command`。联网版（`online-arm64.zip`）会先从 Node.js 和 Electron 官方发布地址获取约 175 MB 的组件，校验并组装应用。组件装好后可使用解压目录内的 `runtime/` 重新安装或临时启动。默认使用本机 Homebrew 目录下的 FFmpeg 和 FFprobe。若未找到，输入 `y` 可从 [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static/releases/tag/b6.1.1) 下载约 91 MB 的组件，校验通过后继续安装。也可以先自行安装这两个工具。
 3. 点击菜单栏箭头，粘贴单条作品链接，选择清晰度或音频格式即可开始下载。默认保存到“下载”文件夹，可在[本机控制台](http://127.0.0.1:17890/)更改。
 4. 可选。在 Chrome 的 `chrome://extensions` 开启开发者模式，选择“加载已解压的扩展程序”，打开 `~/Applications/OneDownload for Mac Extension`。刷新作品页后使用橙色箭头。
 
@@ -36,7 +36,7 @@
 
 `bridge/` 处理本地 API、格式选择和媒体校验，`ui/` 包含悬浮面板与控制台页面，`electron/` 提供菜单栏外壳，`extension/` 为 Manifest V3 扩展。
 
-可从同版本的安装包复制 `bridge/bin/`、`licenses/` 和 `app/` 到源码目录作为开发运行时。运行以下命令检查依赖和离线样例，然后启动开发服务。开发时请先停止已安装的服务，避免端口冲突。
+联网版先运行 `zsh install.command --prepare-only`，进入生成的 `runtime/`。可从同版本的安装包复制 `bridge/bin/`、`licenses/` 和 `app/` 到源码目录作为开发运行时。运行以下命令检查依赖和离线样例，然后启动开发服务。开发时请先停止已安装的服务，避免端口冲突。
 
 ```sh
 zsh scripts/prepare-media.zsh
@@ -45,6 +45,6 @@ bridge/bin/python/bin/python3 -B scripts/test-xpc.py
 bridge/bin/node bridge/bridge.js
 ```
 
-开发菜单栏外壳时，在 `electron/` 中运行 `npm ci` 和 `npm start`。可用 `npm run package` 构建 arm64 外壳，将构建目录内的应用放到 `app/OneDownload for Mac.app`。在项目根目录运行 `python3 scripts/package-mac.py` 生成 ZIP 与校验清单。打包使用同版本运行时与许可文件，排除本机归档、缓存和独立的 FFmpeg 工具。
+开发菜单栏外壳时，在 `electron/` 中运行 `npm ci` 和 `npm start`。可用 `npm run package` 构建 arm64 外壳，将构建目录内的应用放到 `app/OneDownload for Mac.app`。在项目根目录运行 `python3 scripts/package-mac.py` 生成 ZIP 与校验清单。再运行 `python3 scripts/package-online.py` 生成联网安装包。打包使用同版本运行时与许可文件，排除本机归档、缓存和独立的 FFmpeg 工具。
 
 [MIT 许可](LICENSE) · [第三方组件说明](THIRD_PARTY_NOTICES.md)
