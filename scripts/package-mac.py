@@ -40,6 +40,9 @@ with tempfile.TemporaryDirectory() as temp:
                  "bridge/python-requirements.txt", "bridge/bridge.js", "bridge/platforms.js",
                  "bridge/media.js", "bridge/podcast.py", "bridge/douyin.py", "bridge/xpc.py"]:
         copy(item)
+    # Browser uploads may lose the executable bit on command files.
+    for script in stage.glob("*.command"):
+        script.chmod(0o755)
     for lic in ["Chromium-LICENSES.html", "node-LICENSE-official.txt"]:
         if not (stage / "licenses" / lic).is_file():
             raise SystemExit("Copy licenses/ from the matching release. Missing " + lic)
