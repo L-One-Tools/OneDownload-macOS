@@ -1,0 +1,17 @@
+{
+  "name": "onedownload-mac-floating",
+  "productName": "OneDownload for Mac",
+  "version": "0.2.0",
+  "private": true,
+  "description": "OneDownload for Mac floating panel",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . \"OneDownload for Mac\" --platform=darwin --arch=arm64 --out=../app --overwrite --icon=assets/AppIcon.icns --app-bundle-id=com.lone.onedownload.panel --app-version=0.2.0 --build-version=0.2.0 --no-asar --ignore=\"^/node_modules\""
+  },
+  "devDependencies": {
+    "@electron/packager": "19.0.2",
+    "electron": "45.7.0"
+  }
+}
