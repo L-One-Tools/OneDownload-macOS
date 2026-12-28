@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="OneDownload for Mac — 本地视频下载控制台" />
+    <title>OneDownload for Mac</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">↓</span>
+        <div class="brand-text">
+          <strong>OneDownload</strong>
+          <span>for Mac</span>
+        </div>
+      </div>
+      <div id="bridge-state" class="connection checking">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="bridge-state-text">正在连接本地桥…</span>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">LOCAL · MACOS · YT-DLP</p>
+          <h1>把网页视频存到本机。</h1>
+          <p class="lede">粘贴作品链接或分享文案，查看视频清晰度和音频格式。</p>
+        </div>
+
+        <div class="save-card" aria-label="保存位置">
+          <div class="save-label">保存到</div>
+          <code id="save-dir" class="save-path">加载中…</code>
+          <div class="save-actions">
+            <button type="button" id="change-dir" class="text-button">更改目录</button>
+            <button type="button" id="open-dir" class="text-button">在 Finder 中打开</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel analyze-panel" aria-labelledby="analyze-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LINK</p>
+            <h2 id="analyze-title">解析一个链接</h2>
+          </div>
+          <p class="panel-hint">YouTube · 新片场 · 抖音 · 小红书 · 小宇宙 · Instagram</p>
+        </div>
+
+        <form id="analyze-form" class="url-form" autocomplete="off">
+          <label for="url-input" class="sr-only">视频链接</label>
+          <input
+            id="url-input"
+            name="url"
+            type="text"
+            inputmode="url"
+            placeholder="粘贴视频、播客单集链接或分享文案"
+            required
+            spellcheck="false"
+          />
+          <button id="analyze-button" type="submit" class="primary-button">解析</button>
+        </form>
+
+        <p id="analyze-status" class="status-line" role="status" hidden></p>
+        <div id="result" class="result" hidden></div>
+      </section>
+
+      <section class="panel jobs-panel" aria-labelledby="jobs-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">QUEUE</p>
+            <h2 id="jobs-title">下载任务</h2>
+          </div>
+          <button type="button" id="refresh-jobs" class="text-button">刷新</button>
+        </div>
+        <div id="jobs" class="jobs"></div>
+        <p id="jobs-empty" class="empty-state">还没有下载任务。解析一个链接后，选择清晰度开始下载。</p>
+      </section>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <div>
+          <p class="eyebrow">SCOPE</p>
+          <h2 id="notes-title">支持范围与边界</h2>
+        </div>
+        <div class="notes-grid">
+          <p><strong>YouTube / 通用站点</strong>由 yt-dlp 解析，可选清晰度，缺少音轨时自动合并。</p>
+          <p><strong>抖音 / 小红书 / Instagram</strong>链接解析失败时，可播放原作品并点击扩展箭头。仅支持页面提供的可读取视频。</p>
+          <p><strong>新片场 / 小宇宙</strong>支持开放下载的作品与公开免费单集。登录、付费和验证可能限制访问。</p>
+          <p><strong>只保存在本机</strong>。解析和下载都在你的电脑上完成，只下载你有权保存的内容。</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="dir-dialog" class="dir-dialog">
+      <form method="dialog" id="dir-form">
+        <h2>更改保存目录</h2>
+        <p>输入一个本机绝对路径，目录不存在时会自动创建。</p>
+        <label for="dir-input" class="sr-only">保存目录</label>
+        <input id="dir-input" type="text" spellcheck="false" required />
+        <div class="dialog-actions">
+          <button type="button" id="dir-cancel" class="secondary-button">取消</button>
+          <button type="submit" class="primary-button">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
